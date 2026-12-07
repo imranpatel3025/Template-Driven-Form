@@ -14,6 +14,7 @@ export class AppComponent {
 
   onLogin(eve: Event){
     console.log(this.LoginForm)
+   
   }
 
 }

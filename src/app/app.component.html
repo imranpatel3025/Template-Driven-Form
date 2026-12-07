@@ -21,7 +21,7 @@
           #userName="ngModel"
           class="form-control rounded-pill"
           >
-          <strong class="text-danger" *ngIf="userName.touched && userName.hasError('required')">
+          <strong class="text-danger" *ngIf="userName.touched || LoginForm.submitted && userName.hasError('required')">
             Username is required feild.
           </strong>
 
@@ -52,7 +52,7 @@
              class="form-control rounded-pill"
             >
 
-            <strong class="text-danger" *ngIf="email.touched && email.hasError('required')">
+            <strong class="text-danger" *ngIf="email.touched || LoginForm.submitted && email.hasError('required')">
               email is required feild.
             </strong>
 
@@ -73,14 +73,16 @@
             placeholder="Enter Your Password"
             type="password" class="form-control rounded-pill">
 
-            <strong class="text-danger" *ngIf="password.invalid && password.touched">
+            <strong class="text-danger" *ngIf="password.touched || LoginForm.submitted && password.hasError('required')">
             Password is required reild
           </strong>
           </div>
 
           
           <div class="d-flex justify-content-between">
-            <button class="btn btn-success w-25" >
+            <button
+            
+             class="btn btn-success w-25" >
           Login
         </button>
          <button class="btn btn-danger w-25" >
