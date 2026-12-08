@@ -1,5 +1,8 @@
 
 
+  <app-material-form></app-material-form>
+<hr>
+
 <div class="container mt-4">
   <div class="row">
     <div class="col-md-8 offset-md-2">
@@ -21,7 +24,7 @@
           #userName="ngModel"
           class="form-control rounded-pill"
           >
-          <strong class="text-danger" *ngIf="userName.touched || LoginForm.submitted && userName.hasError('required')">
+          <strong class="text-danger" *ngIf="userName.touched && LoginForm.submitted && userName.hasError('required')">
             Username is required feild.
           </strong>
 
@@ -46,13 +49,13 @@
              required
              email
              pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
-             placeholder="Enter your email"
+             placeholder="xyz@example.com"
              #email="ngModel"
              type="text"
              class="form-control rounded-pill"
             >
 
-            <strong class="text-danger" *ngIf="email.touched || LoginForm.submitted && email.hasError('required')">
+            <strong class="text-danger" *ngIf="email.touched && LoginForm.submitted && email.hasError('required')">
               email is required feild.
             </strong>
 
@@ -73,7 +76,7 @@
             placeholder="Enter Your Password"
             type="password" class="form-control rounded-pill">
 
-            <strong class="text-danger" *ngIf="password.touched || LoginForm.submitted && password.hasError('required')">
+            <strong class="text-danger" *ngIf="password.touched && LoginForm.submitted && password.hasError('required')">
             Password is required reild
           </strong>
           </div>
